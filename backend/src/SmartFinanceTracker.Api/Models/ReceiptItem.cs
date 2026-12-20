@@ -5,7 +5,7 @@ public class ReceiptItem
     public int Id { get; set; }
 
     public int ReceiptId { get; set; }
-    public Receipt Receipt { get; set; } = null;
+    public Receipt Receipt { get; set; } = null!;
 
     public int? CategoryId { get; set; }
     public Category? Category { get; set; }

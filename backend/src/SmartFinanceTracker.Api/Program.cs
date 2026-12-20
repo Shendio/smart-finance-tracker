@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using SmartFinanceTracker.Api.Data;
 using System.Text.Json.Serialization;
+using SmartFinanceTracker.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,6 +17,11 @@ builder.Services.AddOpenApi();
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+builder.Services.AddHttpClient<IReceiptParserService, GeminiReceiptParserService>(client =>
+    {
+        client.Timeout = TimeSpan.FromSeconds(30);
+    });
 
 var app = builder.Build();
 

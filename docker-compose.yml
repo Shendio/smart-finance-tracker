@@ -32,6 +32,8 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    volumes:
+      - receipts_data:/app/uploads/receipts
 
   frontend:
     build:
@@ -45,3 +47,4 @@ services:
 
 volumes:
   pgdata:
+  receipts_data:
